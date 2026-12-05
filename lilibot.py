@@ -1063,7 +1063,7 @@ async def _send_repeated(message: Message, text_to_send: str, count: int, cooldo
         for index in range(count):
             await message.answer(text_to_send)
             if index + 1 < count:
-                await asyncio.sleep(0,05)
+          await asyncio.sleep(0.1)
 
 
 async def _repeat_text_command(message: Message, raw_args: str, command_label: str):
