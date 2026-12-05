@@ -1049,7 +1049,7 @@ def _repeat_count_and_text(raw: str, default_count: int = 3):
     count = default_count
     if parts and parts[-1].isdigit():
         count = int(parts.pop())
-    count = max(1, min(3, count))
+    count = max(1, min(500, count))
     return count, " ".join(parts)
 
 
@@ -1063,7 +1063,7 @@ async def _send_repeated(message: Message, text_to_send: str, count: int, cooldo
         for index in range(count):
             await message.answer(text_to_send)
             if index + 1 < count:
-                await asyncio.sleep(1.0)
+                await asyncio.sleep(0,05)
 
 
 async def _repeat_text_command(message: Message, raw_args: str, command_label: str):
