@@ -1053,17 +1053,22 @@ def _repeat_count_and_text(raw: str, default_count: int = 3):
     return count, " ".join(parts)
 
 
+
 async def _send_repeated(message: Message, text_to_send: str, count: int, cooldown: float = 10.0):
     user_id = message.from_user.id if message.from_user else 0
     key = (message.chat.id, user_id, "repeat")
+
     async with repeat_locks[key]:
         if not _cooldown(key, cooldown):
             await message.reply("Подожди немного перед следующим запуском этой команды.")
             return
+
         for index in range(count):
             await message.answer(text_to_send)
+
             if index + 1 < count:
-          await asyncio.sleep(0.1)
+                await asyncio.sleep(1.0)
+
 
 
 async def _repeat_text_command(message: Message, raw_args: str, command_label: str):
